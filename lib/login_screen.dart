@@ -5,10 +5,9 @@ import 'package:to_do_app/second_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,14 +38,15 @@ class LoginScreen extends StatelessWidget {
                     hintText: 'nada@gmail.com',
                     keyboardType: .emailAddress,
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Email cannot be empty';
+                      if (value!.isEmpty || value == null) {
+                        return 'email cannot be null';
                       }
                       RegExp emailRegex = RegExp(
                         r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                       );
+
                       if (!emailRegex.hasMatch(value)) {
-                        return 'enter valid email';
+                        return 'Please enter a valid email';
                       }
                       return null;
                     },
@@ -61,8 +61,8 @@ class LoginScreen extends StatelessWidget {
                     keyboardType: .visiblePassword,
                     ispassword: true,
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'password cannot be empty';
+                      if (value!.isEmpty || value == null) {
+                        return 'password cannot be null';
                       }
                       RegExp passwordRegex = RegExp(
                         r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$',
@@ -96,19 +96,18 @@ class LoginScreen extends StatelessWidget {
               backgroundColor: Colors.deepOrange,
               onTap: () {
                 if (formKey.currentState!.validate()) {
-                  print('login success');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => SecondScreen()),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Login success'),
+                      backgroundColor: Colors.green,
+                      duration: Duration(seconds: 3),
+                    ),
+                  );
                 }
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Center(child: Text('Login Success')),
-                    backgroundColor: Colors.green,
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SecondScreen()),
-                );
               },
             ),
           ],
@@ -117,3 +116,43 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
+//if (formKey.currentState!.validate()) {
+                //   print('login success');
+                // }
+                // ScaffoldMessenger.of(context).showSnackBar(
+                //   SnackBar(
+                //     content: Center(child: Text('Login Success')),
+                //     backgroundColor: Colors.green,
+                //     duration: Duration(seconds: 2),
+                //   ),
+                // );
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(builder: (context) => SecondScreen()),
+                // );
+
+// validator: (value) {
+                //       if (value == null || value.isEmpty) {
+                //         return 'password cannot be empty';
+                //       }
+                //       RegExp passwordRegex = RegExp(
+                //         r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$',
+                //       );
+                //       if (!passwordRegex.hasMatch(value)) {
+                //         return 'Password must be at least 8 characters and contain letters and numbers';
+                //       }
+                //       return null;
+                //     },
+          
+// validator: (value) {
+          //             if (value == null || value.isEmpty) {
+          //               return 'Email cannot be empty';
+          //             }
+          //             RegExp emailRegex = RegExp(
+          //               r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+          //             );
+          //             if (!emailRegex.hasMatch(value)) {
+          //               return 'enter valid email';
+          //             }
+          //             return null;
+          //           },
