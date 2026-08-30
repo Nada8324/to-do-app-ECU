@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hive_ce_flutter/adapters.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:to_do_app/task_model.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -10,13 +11,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController taskController = TextEditingController();
-  final Box<String> tasksBox = Hive.box('tasks');
+  final Box<TaskModel> tasksBox = Hive.box('tasksbox');
 
   void add() {
     if (taskController.text.isEmpty) {
       return;
     }
-    tasksBox.add(taskController.text.trim());
+    tasksBox.add(TaskModel(title: taskController.text.trim(),));
     setState(() {});
     taskController.clear();
   }
@@ -31,30 +32,47 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: ListView.separated(
                 itemBuilder: (context, index) {
-                  final String? task=tasksBox.getAt(index);
+                  final TaskModel? task = tasksBox.getAt(index);
                   return Container(
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      color: Color(0xffF3EFEE),
+                      color: task!.isDone?Colors.green.shade100:
+                           Color(0xffF3EFEE)
+                          
                     ),
                     child: Row(
-                      spacing: 16,
+                      spacing: 8,
                       children: [
+                       
+                        Checkbox(value: task.isDone, onChanged: (value) {
+                          
+                        task.isDone=!task.isDone;
+                        
+                        tasksBox.putAt(index, task);
+                        setState(() {
+                          
+                        });
+                        },
+                        
+                        activeColor: Colors.green,
+                        checkColor: Colors.white,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(5)),
+                        ),
                         Text(
-                          task??"",
+                          task.title,
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: .w700,
                             color: Color(0xff121212),
+                            decoration: task.isDone? TextDecoration.lineThrough:TextDecoration.none
                           ),
                         ),
-                        IconButton(onPressed: () {
-                          tasksBox.deleteAt(index);
-                          setState(() {
-                            
-                          });
-                        }, icon: Icon(Icons.delete)),
+                        IconButton(
+                          onPressed: () {tasksBox.deleteAt(index);
+    setState(() {});},
+                          icon: Icon(Icons.delete),
+                        ),
                       ],
                     ),
                   );

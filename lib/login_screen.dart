@@ -38,7 +38,7 @@ class LoginScreen extends StatelessWidget {
                     hintText: 'nada@gmail.com',
                     keyboardType: .emailAddress,
                     validator: (value) {
-                      if (value!.isEmpty || value == null) {
+                      if (value!.isEmpty) {
                         return 'email cannot be null';
                       }
                       RegExp emailRegex = RegExp(
@@ -116,43 +116,3 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
-//if (formKey.currentState!.validate()) {
-                //   print('login success');
-                // }
-                // ScaffoldMessenger.of(context).showSnackBar(
-                //   SnackBar(
-                //     content: Center(child: Text('Login Success')),
-                //     backgroundColor: Colors.green,
-                //     duration: Duration(seconds: 2),
-                //   ),
-                // );
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (context) => SecondScreen()),
-                // );
-
-// validator: (value) {
-                //       if (value == null || value.isEmpty) {
-                //         return 'password cannot be empty';
-                //       }
-                //       RegExp passwordRegex = RegExp(
-                //         r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$',
-                //       );
-                //       if (!passwordRegex.hasMatch(value)) {
-                //         return 'Password must be at least 8 characters and contain letters and numbers';
-                //       }
-                //       return null;
-                //     },
-          
-// validator: (value) {
-          //             if (value == null || value.isEmpty) {
-          //               return 'Email cannot be empty';
-          //             }
-          //             RegExp emailRegex = RegExp(
-          //               r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-          //             );
-          //             if (!emailRegex.hasMatch(value)) {
-          //               return 'enter valid email';
-          //             }
-          //             return null;
-          //           },
